@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0A0E17"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182236" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect x="190" y="130" width="420" height="220" rx="18" fill="#0F1624" stroke="#00D4FF" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="215" y="95" width="90" height="32" rx="8" fill="#0B111E" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="495" y="95" width="90" height="32" rx="8" fill="#0B111E" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="215" y="353" width="90" height="32" rx="8" fill="#0B111E" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="495" y="353" width="90" height="32" rx="8" fill="#0B111E" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="245" y="185" width="125" height="110" rx="10" fill="#11192A" stroke="#00D4FF" stroke-width="2"/>
+  <text x="307" y="232" fill="#E2E8F0" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">STM32 #1</text>
+  <text x="307" y="255" fill="#38BDF8" font-family="monospace" font-size="12" text-anchor="middle">PWM · Moteurs</text>
+  <rect x="430" y="185" width="125" height="110" rx="10" fill="#11192A" stroke="#38BDF8" stroke-width="2"/>
+  <text x="492" y="232" fill="#E2E8F0" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">STM32 #2</text>
+  <text x="492" y="255" fill="#38BDF8" font-family="monospace" font-size="12" text-anchor="middle">BT / RF · UART</text>
+  <line x1="370" y1="240" x2="430" y2="240" stroke="#00D4FF" stroke-width="2.5"/>
+  <circle cx="400" cy="240" r="5" fill="#00D4FF"/>
+  <text x="400" y="440" fill="#94A3B8" font-family="monospace" font-size="15" text-anchor="middle">ARCHITECTURE 4×4 · CHÂSSIS ALU · DOUBLE STM32 · BLUETOOTH / RF</text>
+</svg>
