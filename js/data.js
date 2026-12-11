@@ -892,6 +892,8 @@ const PORTFOLIO_DATA = {
 
   formation: [
     {
+      scene: "geii",
+      bgTheme: "electronics",
       period: { fr: "09/2025 — Présent", en: "09/2025 — Present" },
       title: { fr: "BUT GEII — Parcours Électronique & Systèmes Embarqués (ESE)", en: "BUT GEII — Electronics & Embedded Systems (ESE)" },
       org: { fr: "IUT de Montpellier-Sète (Université de Montpellier)", en: "IUT de Montpellier-Sète (University of Montpellier)" },
@@ -901,6 +903,8 @@ const PORTFOLIO_DATA = {
       }
     },
     {
+      scene: "plane",
+      bgTheme: "planes",
       period: { fr: "Certification Aéronautique", en: "Aeronautics Certification" },
       title: { fr: "Brevet d'Initiation Aéronautique (BIA) — Mention Très Bien", en: "Aeronautics Initiation Certificate (BIA) — Highest Honors" },
       org: { fr: "Ministère de l'Éducation nationale / DGAC", en: "French Civil Aviation Authority (DGAC)" },
@@ -910,6 +914,8 @@ const PORTFOLIO_DATA = {
       }
     },
     {
+      scene: "bac",
+      bgTheme: "studies",
       period: { fr: "06/2025", en: "06/2025" },
       title: { fr: "Baccalauréat Général — Mention Bien", en: "French General Baccalaureate — Honors" },
       org: { fr: "Lycée Henri-IV, Béziers", en: "Lycée Henri-IV, Béziers" },
@@ -922,6 +928,8 @@ const PORTFOLIO_DATA = {
 
   experiences: [
     {
+      scene: "bde",
+      bgTheme: "team",
       period: { fr: "09/2026 — Présent", en: "09/2026 — Present" },
       title: { fr: "Président — BDE GEII", en: "President — GEII Student Association (BDE)" },
       org: { fr: "IUT de Montpellier-Sète", en: "IUT de Montpellier-Sète" },
@@ -931,6 +939,8 @@ const PORTFOLIO_DATA = {
       }
     },
     {
+      scene: "pokawa",
+      bgTheme: "work",
       period: { fr: "Étés 2025 & 2026 (Juin – Août)", en: "Summers 2025 & 2026 (Jun – Aug)" },
       title: { fr: "Employé Polyvalent & Responsable de Shift", en: "Shift Lead & Operations Crew" },
       org: { fr: "Pokawa, Béziers", en: "Pokawa, Béziers" },
@@ -940,6 +950,8 @@ const PORTFOLIO_DATA = {
       }
     },
     {
+      scene: "agri",
+      bgTheme: "work",
       period: { fr: "07/2024 — 08/2024", en: "07/2024 — 08/2024" },
       title: { fr: "Ouvrier Agricole Saisonnier", en: "Seasonal Agricultural Worker" },
       org: { fr: "Travaux en plein champ (récolte de maïs)", en: "Field Corn Harvesting" },
@@ -952,13 +964,29 @@ const PORTFOLIO_DATA = {
 
   interests: [
     {
+      scene: "plane",
+      bgTheme: "planes",
+      photo: "assets/passions/passion-aero.jpg",
+      photoClass: "aero-photo",
+      photoCaption: {
+        fr: "Vol découverte aéronautique (Robin DR400 F-BLRU) — BIA Mention Très Bien",
+        en: "Aviation discovery flight (Robin DR400 F-BLRU) — Aeronautics Certificate (BIA)"
+      },
       title: { fr: "Aéronautique & Tech", en: "Aerospace & Tech" },
       desc: {
-        fr: "Culture aéronautique et spatiale, prototypage électronique personnel et veille active sur les systèmes embarqués.",
-        en: "Aerospace & aviation culture, personal electronics prototyping, and active monitoring of embedded hardware."
+        fr: "Culture aéronautique et spatiale (BIA Mention Très Bien), prototypage électronique personnel et veille active sur les systèmes embarqués.",
+        en: "Aerospace & aviation culture (BIA Highest Honors), personal electronics prototyping, and active monitoring of embedded hardware."
       }
     },
     {
+      scene: "martial",
+      bgTheme: "martial",
+      photo: "assets/passions/passion-martial.jpg",
+      photoClass: "martial-photo",
+      photoCaption: {
+        fr: "Arts martiaux en club — Boxe thaïlandaise, kick-boxing et parcours JJB",
+        en: "Club martial arts — Muay Thai, kick-boxing, and Brazilian Jiu-Jitsu background"
+      },
       title: { fr: "Arts Martiaux", en: "Martial Arts" },
       desc: {
         fr: "Boxe thaïlandaise & kick-boxing en club (après un parcours en JJB) — discipline, rigueur et maîtrise de soi.",
@@ -966,10 +994,18 @@ const PORTFOLIO_DATA = {
       }
     },
     {
+      scene: "book",
+      bgTheme: "studies",
+      photo: "assets/passions/passion-lecture.jpg",
+      photoClass: "book-cover",
+      photoCaption: {
+        fr: "Lecture & Rhétorique — Simone Veil (Une vie), essais d'argumentation et philosophie",
+        en: "Reading & Rhetoric — Simone Veil (Une vie), argumentation essays, and philosophy"
+      },
       title: { fr: "Lecture & Rhétorique", en: "Reading & Rhetoric" },
       desc: {
-        fr: "Essais d'argumentation, philosophie et littérature — esprit d'analyse critique et clarté d'expression.",
-        en: "Argumentation essays, philosophy, and literature — critical thinking and structured technical communication."
+        fr: "Essais d'argumentation, biographies, philosophie et littérature — esprit d'analyse critique et clarté d'expression.",
+        en: "Argumentation essays, biographies, philosophy, and literature — critical thinking and structured technical communication."
       }
     }
   ]
