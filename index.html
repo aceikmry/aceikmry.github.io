@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aymerick Alguacil — Électronique &amp; Systèmes Embarqués</title>
-  <meta name="description" content="Portfolio d'Aymerick Alguacil, étudiant en BUT 2 GEII (parcours Électronique et Systèmes Embarqués) à l'IUT de Montpellier-Sète. Recherche un stage de 8 à 10 semaines dès avril 2027 à Toulouse, Montpellier ou Béziers." />
+  <meta name="description" content="Portfolio d'Aymerick Alguacil, étudiant en BUT 2 GEII (parcours Électronique et Systèmes Embarqués) à l'IUT de Montpellier-Sète. Recherche un stage technicien de 8 à 10 semaines dès avril 2027 à Toulouse, Montpellier ou Béziers." />
   <meta property="og:title" content="Aymerick Alguacil — Électronique &amp; Systèmes Embarqués" />
   <meta property="og:description" content="Conception PCB KiCad, STM32 / C embarqué, Bus CAN, MATLAB, tests &amp; validation matérielle. Stage 8 à 10 semaines dès avril 2027 (Toulouse, Montpellier, Béziers)." />
   <meta property="og:type" content="website" />
 
-  <!-- Favicon monogramme AA -->
   <link rel="icon" type="image/svg+xml" href="assets/logo-aa.svg" />
   <link rel="apple-touch-icon" href="assets/logo-aa.svg" />
 
@@ -17,11 +16,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Anti-flash theme init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Fond contextuel animé (avions, électronique/signaux, études/formules selon la section ou le survol) -->
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Trame millimétrée PCB & vias en arrière-plan -->
+  <canvas id="pcb-canvas" aria-hidden="true"></canvas>
 
   <!-- Navigation fixe -->
   <header class="navbar" id="navbar">
@@ -32,15 +43,28 @@
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
-        <a href="#projets">Projets</a>
-        <a href="#competences">Compétences</a>
-        <a href="#referentiel">Référentiel BUT</a>
-        <a href="#parcours">Parcours</a>
-        <a href="#contact">Contact</a>
-        <a href="assets/cv-aymerick-alguacil.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          CV (PDF)
-        </a>
+        <a href="#projets" class="nav-link" data-section="projets" data-i18n="nav.projects">Projets</a>
+        <a href="#competences" class="nav-link" data-section="competences" data-i18n="nav.skills">Compétences</a>
+        <a href="#referentiel" class="nav-link" data-section="referentiel" data-i18n="nav.referentiel">Référentiel BUT</a>
+        <a href="#parcours" class="nav-link" data-section="parcours" data-i18n="nav.parcours">Parcours</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a>
+
+        <div class="nav-controls">
+          <div class="lang-switch" role="group" aria-label="Choix de langue">
+            <button type="button" class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer de thème" title="Basculer Sombre / Clair">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <a href="assets/cv-aymerick-alguacil.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="nav.cv">CV (PDF)</span>
+          </a>
+        </div>
       </nav>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -51,35 +75,42 @@
 
   <main>
     <!-- HERO -->
-    <section id="accueil" class="hero" data-bg-theme="planes">
+    <section id="accueil" class="hero">
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <div class="status-pill">
             <span class="pulse-dot"></span>
-            <span>Stage 8 à 10 semaines · Dès avril 2027 · Toulouse, Montpellier &amp; Béziers</span>
+            <span data-i18n="hero.status">Stage 8 à 10 semaines · Dès avril 2027 · Toulouse, Montpellier &amp; Béziers</span>
           </div>
 
-          <h1 class="hero-title">
-            Aymerick <span class="gradient-text">Alguacil</span>
-          </h1>
-          <p class="hero-subtitle">
-            Étudiant en <strong>BUT 2 GEII — Électronique &amp; Systèmes Embarqués (ESE)</strong> à l'IUT de Montpellier-Sète.
-          </p>
-          <p class="hero-desc">
-            Je conçois des cartes électroniques sous <strong>KiCad</strong>, développe du firmware <strong>C sur STM32</strong> (Bus CAN, UART, SPI) et mène des campagnes de <strong>tests et validation matérielle</strong>. Je recherche un <strong>stage technicien de 8 à 10 semaines à partir d'avril 2027</strong> à <strong>Toulouse, Montpellier ou Béziers</strong>, avant de poursuivre en cycle ingénieur par alternance.
+          <div class="hero-identity">
+            <div class="portrait-frame">
+              <img src="assets/portrait-aymerick.jpg" alt="Portrait d'Aymerick Alguacil" width="88" height="88" />
+              <span class="portrait-via" aria-hidden="true"></span>
+            </div>
+            <div class="hero-identity-text">
+              <h1 class="hero-title">
+                Aymerick <span class="gradient-text">Alguacil</span>
+              </h1>
+              <p class="hero-subtitle" data-i18n="hero.subtitle">
+                BUT 2 GEII — Électronique &amp; Systèmes Embarqués (ESE) · IUT de Montpellier-Sète
+              </p>
+            </div>
+          </div>
+
+          <p class="hero-desc" data-i18n-html="hero.desc">
+            Conception PCB sous <strong>KiCad</strong>, développement <strong>C sur STM32</strong> (Bus CAN, UART, SPI) et <strong>tests &amp; validation matérielle</strong> sur banc. Objectif : stage technicien dès <strong>avril 2027</strong>, puis cycle ingénieur par alternance.
           </p>
 
           <div class="hero-actions">
-            <a href="#projets" class="btn btn-primary" data-bg-hover="electronics">
-              Voir mes réalisations
+            <a href="#projets" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Voir mes réalisations</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            <a href="#contact" class="btn btn-secondary">
-              Me contacter
-            </a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">Me contacter</a>
             <a href="assets/cv-aymerick-alguacil.pdf" target="_blank" rel="noopener" class="btn btn-outline">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              CV
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>CV</span>
             </a>
             <a href="https://www.linkedin.com/in/aymerick-alguacil/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
@@ -90,57 +121,67 @@
           </div>
 
           <div class="trust-badges">
-            <span class="trust-badge" data-bg-hover="electronics">
+            <span class="trust-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Habilitation B1V Mesurage
+              <span data-i18n="hero.badgeB1V">Habilitation B1V Mesurage</span>
             </span>
-            <span class="trust-badge" data-bg-hover="planes">
+            <span class="trust-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-              BIA — Mention Très Bien
+              <span data-i18n="hero.badgeBIA">BIA — Mention Très Bien</span>
             </span>
-            <span class="trust-badge" data-bg-hover="team">
+            <span class="trust-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              Président BDE GEII (~400 étud.)
-            </span>
-            <span class="trust-badge" data-bg-hover="studies">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              Anglais technique B1+
+              <span data-i18n="hero.badgeBDE">Président BDE GEII (~400 étud.)</span>
             </span>
           </div>
         </div>
 
-        <!-- Banc Oscilloscope -->
-        <aside class="telemetry-card reveal" aria-label="Synthèse technique" data-bg-hover="electronics">
+        <!-- Banc Oscilloscope Interactif -->
+        <aside class="telemetry-card reveal" aria-label="Oscilloscope interactif et synthèse technique">
           <div class="telemetry-header">
             <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="mono-label">BANC D'ESSAI · BUT 2 GEII</span>
+            <span class="mono-label" data-i18n="scope.header">BANC D'ESSAI INTERACTIF · GEII</span>
+            <span class="scope-live-tag">LIVE</span>
           </div>
+
+          <div class="scope-modes" role="tablist" aria-label="Mode oscilloscope">
+            <button type="button" class="scope-mode-btn active" data-mode="pwm" role="tab" aria-selected="true" data-i18n="scope.modePwm">PWM 20 kHz</button>
+            <button type="button" class="scope-mode-btn" data-mode="can" role="tab" aria-selected="false" data-i18n="scope.modeCan">Trame CAN</button>
+            <button type="button" class="scope-mode-btn" data-mode="pt100" role="tab" aria-selected="false" data-i18n="scope.modePt100">Signal PT100</button>
+          </div>
+
           <div class="scope-box">
-            <canvas id="scope-canvas" width="420" height="130"></canvas>
+            <canvas id="scope-canvas" width="440" height="145"></canvas>
             <div class="scope-overlay">
-              <span>CH1: CAN_TX 125kb/s</span>
-              <span>CH2: PWM_DRV 20kHz</span>
+              <span class="ch1" id="scope-ch1">CH1: PWM_DRV 12V</span>
+              <span class="ch2" id="scope-ch2">CH2: I_MOTEUR (RL)</span>
             </div>
+            <div class="scope-readout" id="scope-readout">Vmoy = 6.00 V · α = 50%</div>
           </div>
+
+          <div class="scope-controls">
+            <div class="scope-slider-head">
+              <label for="scope-slider" id="scope-slider-label">Rapport cyclique (α)</label>
+              <span class="mono-val" id="scope-slider-val">50 %</span>
+            </div>
+            <input type="range" id="scope-slider" min="10" max="90" value="50" step="1" aria-label="Réglage oscilloscope" />
+          </div>
+
           <div class="telemetry-specs">
             <div class="spec-row">
-              <span class="spec-key">Disponibilité stage</span>
-              <span class="spec-val accent">Avril 2027 (8 à 10 sem.)</span>
+              <span class="spec-key" data-i18n="scope.specAvail">Disponibilité stage</span>
+              <span class="spec-val accent" data-i18n="scope.specAvailVal">Avril 2027 (8 à 10 sem.)</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Domaines</span>
-              <span class="spec-val">Aéro · Spatial · Microélectronique</span>
+              <span class="spec-key" data-i18n="scope.specDomains">Secteurs visés</span>
+              <span class="spec-val" data-i18n="scope.specDomainsVal">IoT · Aéro · Spatial · Microélectronique</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Cibles &amp; Logiciels</span>
-              <span class="spec-val">STM32 · C · KiCad · MATLAB</span>
+              <span class="spec-key" data-i18n="scope.specStack">Stack technique</span>
+              <span class="spec-val">STM32 · C · KiCad · MATLAB · Excel</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Labo &amp; Bureautique</span>
-              <span class="spec-val">CMS · Oscillo / GBF · Excel</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">Mobilité</span>
+              <span class="spec-key" data-i18n="scope.specMobility">Mobilité</span>
               <span class="spec-val">Toulouse · Montpellier · Béziers</span>
             </div>
           </div>
@@ -149,28 +190,29 @@
     </section>
 
     <!-- PROJETS -->
-    <section id="projets" class="section" data-bg-theme="electronics">
+    <section id="projets" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag">Réalisations techniques</span>
-          <h2>Projets d'Ingénierie &amp; SAÉ</h2>
-          <p class="section-lead">
-            Classés par impact technique. Cliquez sur une carte pour consulter les schémas, photos, outils et les <strong>compétences officielles du référentiel BUT GEII</strong> associées.
+          <span class="section-tag" data-i18n="projects.tag">Réalisations techniques</span>
+          <h2 data-i18n="projects.title">Projets d'Ingénierie &amp; SAÉ</h2>
+          <p class="section-lead" data-i18n-html="projects.lead">
+            Mes <strong>2 projets phares</strong> de deuxième année suivis des réalisations techniques et SAÉ. Cliquez sur une carte pour inspecter les schémas en zoom plein écran et le <strong>recul technique</strong>.
           </p>
         </div>
 
         <div class="filter-bar reveal" id="filter-bar" role="tablist" aria-label="Filtrer les projets"></div>
-        <div class="projects-grid" id="projects-grid"></div>
+
+        <div id="projects-container"></div>
       </div>
     </section>
 
     <!-- COMPÉTENCES TECHNIQUES -->
-    <section id="competences" class="section section-alt" data-bg-theme="electronics">
+    <section id="competences" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag">Savoir-faire</span>
-          <h2>Compétences &amp; Instrumentation</h2>
-          <p class="section-lead">
+          <span class="section-tag" data-i18n="skills.tag">Savoir-faire</span>
+          <h2 data-i18n="skills.title">Compétences &amp; Instrumentation</h2>
+          <p class="section-lead" data-i18n="skills.lead">
             Outils matériels, logiciels (KiCad, STM32CubeIDE, MATLAB, Excel) et protocoles pratiqués en conception, embarqué et validation.
           </p>
         </div>
@@ -180,12 +222,12 @@
     </section>
 
     <!-- RÉFÉRENTIEL NATIONAL BUT GEII -->
-    <section id="referentiel" class="section" data-bg-theme="studies">
+    <section id="referentiel" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag">Diplôme d'État · Parcours ESE</span>
-          <h2>Référentiel National BUT GEII</h2>
-          <p class="section-lead">
+          <span class="section-tag" data-i18n="ref.tag">Diplôme d'État · Parcours ESE</span>
+          <h2 data-i18n="ref.title">Référentiel National BUT GEII</h2>
+          <p class="section-lead" data-i18n="ref.lead">
             Chaque projet universitaire valide des Apprentissages Critiques (AC) du Programme National. Cliquez sur une compétence acquise pour filtrer les projets associés.
           </p>
         </div>
@@ -195,13 +237,13 @@
     </section>
 
     <!-- PARCOURS, EXPÉRIENCES & ENGAGEMENTS -->
-    <section id="parcours" class="section section-alt" data-bg-theme="studies">
+    <section id="parcours" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag">Parcours &amp; Engagement</span>
-          <h2>Formation, Leadership &amp; Terrain</h2>
-          <p class="section-lead">
-            Passez la souris sur chaque carte pour adapter l'ambiance en arrière-plan à chaque facette de mon parcours.
+          <span class="section-tag" data-i18n="parcours.tag">Parcours &amp; Engagement</span>
+          <h2 data-i18n="parcours.title">Formation, Leadership &amp; Terrain</h2>
+          <p class="section-lead" data-i18n="parcours.lead">
+            Formation académique en électronique embarquée, responsabilités associatives et expériences de terrain en autonomie.
           </p>
         </div>
 
@@ -209,7 +251,7 @@
           <div class="parcours-col reveal">
             <h3 class="col-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              Formation &amp; Certifications
+              <span data-i18n="parcours.eduTitle">Formation &amp; Certifications</span>
             </h3>
             <div class="timeline" id="formation-list"></div>
           </div>
@@ -217,54 +259,53 @@
           <div class="parcours-col reveal">
             <h3 class="col-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              Expériences &amp; Vie Associative
+              <span data-i18n="parcours.expTitle">Expériences &amp; Vie Associative</span>
             </h3>
             <div class="timeline" id="experience-list"></div>
           </div>
         </div>
 
-        <!-- Centres d'intérêt -->
         <div class="interests-wrapper reveal">
           <h3 class="col-title">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Centres d'intérêt &amp; Savoir-être
+            <span data-i18n="parcours.intTitle">Centres d'intérêt &amp; Savoir-être</span>
           </h3>
           <div class="interests-grid" id="interests-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT & STAGE (Envoi direct sans client mail) -->
-    <section id="contact" class="section" data-bg-theme="planes">
+    <!-- CONTACT -->
+    <section id="contact" class="section">
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-info">
-            <span class="section-tag">Contact direct</span>
-            <h2>Échangeons autour d'un stage</h2>
-            <p>
+            <span class="section-tag" data-i18n="contact.tag">Contact direct</span>
+            <h2 data-i18n="contact.title">Échangeons autour d'un stage</h2>
+            <p data-i18n-html="contact.desc">
               Je recherche un <strong>stage technicien en électronique ou systèmes embarqués de 8 à 10 semaines à partir d'avril 2027</strong> sur <strong>Toulouse</strong>, <strong>Montpellier</strong> ou <strong>Béziers</strong>, avec l'objectif de poursuivre en cycle ingénieur par alternance.
             </p>
 
             <div class="contact-details">
               <div class="contact-item">
-                <span class="mono-label">E-mail direct</span>
+                <span class="mono-label" data-i18n="contact.emailLabel">E-mail direct</span>
                 <div class="copy-row">
                   <span>alguacilaymerick@gmail.com</span>
-                  <button class="copy-btn" id="copy-email-btn" type="button" title="Copier l'adresse e-mail">Copier</button>
+                  <button class="copy-btn" id="copy-email-btn" type="button" data-i18n="contact.copy">Copier</button>
                 </div>
               </div>
               <div class="contact-item">
-                <span class="mono-label">Téléphone</span>
+                <span class="mono-label" data-i18n="contact.phoneLabel">Téléphone</span>
                 <a href="tel:+33601863130">06 01 86 31 30</a>
               </div>
               <div class="contact-item">
-                <span class="mono-label">Zones de mobilité</span>
+                <span class="mono-label" data-i18n="contact.mobilityLabel">Zones de mobilité</span>
                 <span>Toulouse (31) · Montpellier (34) · Béziers (34)</span>
               </div>
             </div>
 
             <div class="contact-links-row">
-              <a href="assets/cv-aymerick-alguacil.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+              <a href="assets/cv-aymerick-alguacil.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="contact.downloadCv">
                 Télécharger mon CV (PDF)
               </a>
               <a href="https://www.linkedin.com/in/aymerick-alguacil/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">LinkedIn</a>
@@ -272,33 +313,32 @@
             </div>
           </div>
 
-          <!-- Formulaire d'envoi direct (sans ouvrir Outlook / client mail) -->
           <form class="contact-form" id="contact-form" novalidate>
             <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" />
 
             <div class="form-row">
               <div class="form-group">
-                <label for="sender-name">Nom / Entreprise</label>
-                <input type="text" id="sender-name" name="name" placeholder="Ex. Jean Dupont — Airbus" required />
+                <label for="sender-name" data-i18n="form.nameLabel">Nom / Entreprise</label>
+                <input type="text" id="sender-name" name="name" placeholder="Ex. Jean Dupont — PRIMAL / Airbus" required />
               </div>
               <div class="form-group">
-                <label for="sender-email">Votre e-mail</label>
+                <label for="sender-email" data-i18n="form.emailLabel">Votre e-mail</label>
                 <input type="email" id="sender-email" name="email" placeholder="vous@entreprise.fr" required />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="sender-subject">Objet</label>
+              <label for="sender-subject" data-i18n="form.subjectLabel">Objet</label>
               <input type="text" id="sender-subject" name="subject" value="Proposition de stage — BUT 2 GEII (Avril 2027)" required />
             </div>
 
             <div class="form-group">
-              <label for="sender-message">Message</label>
+              <label for="sender-message" data-i18n="form.messageLabel">Message</label>
               <textarea id="sender-message" name="message" rows="4" placeholder="Bonjour Aymerick, nous souhaiterions échanger au sujet d'un stage..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
-              <span class="btn-label">Envoyer le message</span>
+              <span class="btn-label" data-i18n="form.submit">Envoyer le message</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
 
@@ -311,9 +351,9 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div class="footer-brand">
         <img src="assets/logo-aa.svg" alt="Logo AA" width="22" height="22" />
-        <p>© <span id="year"></span> Aymerick Alguacil — BUT GEII Parcours ESE · IUT de Montpellier-Sète.</p>
+        <p>© <span id="year"></span> Aymerick Alguacil — <span data-i18n="footer.rights">BUT GEII Parcours ESE · IUT de Montpellier-Sète.</span></p>
       </div>
       <p class="mono-label">Toulouse · Montpellier · Béziers</p>
     </div>
@@ -322,20 +362,33 @@
   <!-- MODALE PROJET INTERACTIVE -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel">
-      <button class="modal-close" id="modal-close" aria-label="Fermer la fenêtre">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <div class="modal-topbar">
+        <div class="modal-meta" id="modal-meta"></div>
+        <div class="modal-topbar-actions">
+          <button type="button" class="btn btn-sm btn-outline" id="copy-project-link-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span data-i18n="modal.copyLink">Copier le lien</span>
+          </button>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Fermer la fenêtre">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
 
       <div class="modal-body">
         <div class="modal-media">
-          <div class="carousel-stage">
+          <div class="carousel-stage" id="carousel-stage">
             <img id="modal-img" src="" alt="" />
             <video id="modal-video" controls playsinline preload="metadata" style="display:none;"></video>
             <span class="carousel-counter" id="carousel-counter"></span>
-            <button class="carousel-btn prev" id="carousel-prev" aria-label="Média précédent">
+            <button type="button" class="zoom-trigger-btn" id="open-lightbox-btn" title="Zoom plein écran">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span data-i18n="modal.zoom">Zoom plein écran</span>
+            </button>
+            <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="Média précédent">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button class="carousel-btn next" id="carousel-next" aria-label="Média suivant">
+            <button type="button" class="carousel-btn next" id="carousel-next" aria-label="Média suivant">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
@@ -344,23 +397,30 @@
         </div>
 
         <div class="modal-details">
-          <div class="modal-meta" id="modal-meta"></div>
           <h3 id="modal-title"></h3>
           <p class="modal-context" id="modal-context"></p>
 
           <div class="modal-block">
-            <h4>Démarche technique &amp; réalisations</h4>
+            <h4 data-i18n="modal.highlightsTitle">Démarche technique &amp; réalisations</h4>
             <ul id="modal-highlights"></ul>
           </div>
 
+          <div class="modal-takeaway" id="modal-takeaway-box">
+            <div class="takeaway-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span data-i18n="modal.takeawayTitle">Défi technique &amp; recul critique</span>
+            </div>
+            <p id="modal-takeaway-text"></p>
+          </div>
+
           <div class="modal-block">
-            <h4>Outils &amp; Technologies</h4>
+            <h4 data-i18n="modal.toolsTitle">Outils &amp; Technologies</h4>
             <div class="tools-wrap" id="modal-tools"></div>
           </div>
 
           <div class="modal-ref-box" id="modal-ref-box">
             <div class="ref-box-header">
-              <span class="mono-label">Référentiel National BUT GEII (Parcours ESE)</span>
+              <span class="mono-label" data-i18n="modal.refTitle">Référentiel National BUT GEII (Parcours ESE)</span>
             </div>
             <div id="modal-ref-content"></div>
           </div>
@@ -369,7 +429,33 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Adresse e-mail copiée !</div>
+  <!-- LIGHTBOX ZOOM PLEIN ÉCRAN (Schémas, PCB, Posters) -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Zoom plein écran">
+    <div class="lightbox-toolbar">
+      <span class="lightbox-caption" id="lightbox-caption"></span>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Dézoomer" title="Dézoomer (−)">−</button>
+        <span class="lb-zoom-level" id="lb-zoom-level">100%</span>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Zoomer" title="Zoomer (+)">+</button>
+        <button type="button" class="lb-btn" id="lb-zoom-reset" aria-label="Réinitialiser le zoom" title="Réinitialiser">1:1</button>
+        <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Fermer le zoom" title="Fermer (Échap)">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightbox-stage">
+      <button type="button" class="lb-nav prev" id="lb-prev" aria-label="Image précédente">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" draggable="false" />
+      <button type="button" class="lb-nav next" id="lb-next" aria-label="Image suivante">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="lightbox-hint" data-i18n="lightbox.hint">Molette pour zoomer · Cliquer-glisser pour déplacer · Échap pour fermer</div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
